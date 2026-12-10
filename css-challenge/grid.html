@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Exercise B: CSS Grid Challenge — Responsive multi-card dashboard built with CSS Grid repeat() and consistent gaps.">
+  <title>CSS Grid Challenge — CSS Challenge Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="cc-header">
+    <div class="cc-container cc-nav-bar">
+      <a class="cc-brand" href="index.html">
+        <span class="cc-brand__badge" aria-hidden="true">CSS</span>
+        <span>CSS Challenge Lab</span>
+      </a>
+
+      <nav class="cc-nav-links" aria-label="CSS Challenge Navigation">
+        <a class="cc-nav-link" href="index.html">Overview</a>
+        <a class="cc-nav-link" href="flexbox.html">Flexbox</a>
+        <a class="cc-nav-link" href="grid.html" aria-current="page">CSS Grid</a>
+        <a class="cc-nav-link" href="animations.html">Animations</a>
+      </nav>
+
+      <div class="cc-nav-actions">
+        <a class="cc-hub-btn" href="../index.html">Hub</a>
+        <button class="cc-menu-btn" type="button" data-cc-menu-btn aria-expanded="false" aria-controls="cc-mobile-menu" aria-label="Open navigation menu">☰</button>
+      </div>
+    </div>
+
+    <nav id="cc-mobile-menu" class="cc-mobile-nav" data-cc-mobile-nav aria-label="Mobile Navigation">
+      <ul class="cc-mobile-nav__list">
+        <li><a class="cc-nav-link" href="index.html">Overview</a></li>
+        <li><a class="cc-nav-link" href="flexbox.html">Flexbox Challenge</a></li>
+        <li><a class="cc-nav-link" href="grid.html" aria-current="page">CSS Grid Challenge</a></li>
+        <li><a class="cc-nav-link" href="animations.html">Animation Challenge</a></li>
+        <li><a class="cc-nav-link" href="../index.html">← Back to Week 1 Hub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cc-section">
+      <div class="cc-container">
+        <span class="cc-kicker">Exercise B · CSS Grid Dashboard</span>
+        <h1 class="cc-title">Responsive Analytics Grid</h1>
+        <p class="cc-lead">
+          Built with <span class="cc-code-pill">display: grid</span>, <span class="cc-code-pill">grid-template-columns: repeat(3, minmax(0, 1fr))</span> on desktop, <span class="cc-code-pill">repeat(2, minmax(0, 1fr))</span> on tablet, and single-column stacking on mobile.
+        </p>
+
+        <div class="grid-dashboard" style="margin-top: 2rem;">
+          <article class="grid-tile grid-tile--featured">
+            <div class="grid-tile__header">
+              <span style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;">01 · Featured Grid Span (2 Columns)</span>
+              <span class="grid-tile__pill">+18.4% Weekly</span>
+            </div>
+            <div>
+              <div class="grid-tile__metric">98.6% Core Web Vitals</div>
+              <p class="cc-muted" style="margin-top: 0.45rem; margin-bottom: 0;">
+                Featured card spans two tracks on desktop (<span class="cc-code-pill" style="background: rgba(255,255,255,0.12); color: #fff; border-color: transparent;">grid-column: span 2</span>) and collapses seamlessly to one track on tablet &amp; mobile.
+              </p>
+            </div>
+            <div class="grid-mini-bars" aria-hidden="true">
+              <span style="height: 45%;"></span>
+              <span style="height: 62%;"></span>
+              <span style="height: 55%;"></span>
+              <span style="height: 78%;"></span>
+              <span style="height: 70%;"></span>
+              <span style="height: 92%;"></span>
+              <span style="height: 100%;"></span>
+            </div>
+          </article>
+
+          <article class="grid-tile">
+            <div class="grid-tile__header">
+              <span style="font-weight: 700;">02 · Layout Efficiency</span>
+              <span class="grid-tile__pill">Optimal</span>
+            </div>
+            <div class="grid-tile__metric">1.35rem</div>
+            <p class="cc-muted" style="margin-bottom: 0;">Uniform <span class="cc-code-pill">gap</span> rhythm across all 8 dashboard modules.</p>
+          </article>
+
+          <article class="grid-tile">
+            <div class="grid-tile__header">
+              <span style="font-weight: 700;">03 · Accessibility</span>
+              <span class="grid-tile__pill">AA+ Contrast</span>
+            </div>
+            <div class="grid-tile__metric">100 / 100</div>
+            <div class="grid-progress" aria-hidden="true"><div class="grid-progress__fill" style="width: 100%;"></div></div>
+            <p class="cc-muted" style="margin-bottom: 0;">Semantic landmarks, visible focus rings, and scalable rem units.</p>
+          </article>
+
+          <article class="grid-tile">
+            <div class="grid-tile__header">
+              <span style="font-weight: 700;">04 · Mobile First</span>
+              <span class="grid-tile__pill">320px Safe</span>
+            </div>
+            <div class="grid-tile__metric">0px Overflow</div>
+            <div class="grid-progress" aria-hidden="true"><div class="grid-progress__fill" style="width: 96%;"></div></div>
+            <p class="cc-muted" style="margin-bottom: 0;">Uses <span class="cc-code-pill">minmax(0, 1fr)</span> to prevent grid blowout.</p>
+          </article>
+
+          <article class="grid-tile">
+            <div class="grid-tile__header">
+              <span style="font-weight: 700;">05 · Asset Budget</span>
+              <span class="grid-tile__pill">Fast Load</span>
+            </div>
+            <div class="grid-tile__metric">0 Frameworks</div>
+            <div class="grid-progress" aria-hidden="true"><div class="grid-progress__fill" style="width: 92%;"></div></div>
+            <p class="cc-muted" style="margin-bottom: 0;">Pure native CSS Grid without external utility libraries.</p>
+          </article>
+
+          <article class="grid-tile">
+            <div class="grid-tile__header">
+              <span style="font-weight: 700;">06 · Track Alignment</span>
+              <span class="grid-tile__pill">Stretch</span>
+            </div>
+            <div class="grid-tile__metric">3 → 2 → 1</div>
+            <p class="cc-muted" style="margin-bottom: 0;">Column rearrangement across Desktop, Tablet (768px), and Mobile.</p>
+          </article>
+
+          <article class="grid-tile">
+            <div class="grid-tile__header">
+              <span style="font-weight: 700;">07 · Repeat Syntax</span>
+              <span class="grid-tile__pill">Native CSS</span>
+            </div>
+            <div class="grid-tile__metric">repeat()</div>
+            <p class="cc-muted" style="margin-bottom: 0;">Declarative track definitions keep CSS concise and maintainable.</p>
+          </article>
+
+          <article class="grid-tile">
+            <div class="grid-tile__header">
+              <span style="font-weight: 700;">08 · Card Symmetry</span>
+              <span class="grid-tile__pill">Aligned</span>
+            </div>
+            <div class="grid-tile__metric">8 Items</div>
+            <p class="cc-muted" style="margin-bottom: 0;">Every row aligns card boundaries cleanly with <span class="cc-code-pill">align-items: stretch</span>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cc-footer">
+    <div class="cc-container cc-footer__row">
+      <span>CSS Challenge — Exercise B: CSS Grid</span>
+      <div style="display: flex; gap: 1rem;">
+        <a href="animations.html" style="font-weight: 700; color: var(--cc-primary);">Next: Animation Challenge →</a>
+        <a href="../index.html">Hub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

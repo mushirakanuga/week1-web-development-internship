@@ -1,0 +1,812 @@
+/* ==========================================================================
+   Task 3: CSS Challenge — Flexbox, CSS Grid & Keyframe Animations
+   Pure CSS3 (Mobile-First Responsive)
+   ========================================================================== */
+
+:root {
+  --cc-bg: #f8fafc;
+  --cc-surface: #ffffff;
+  --cc-surface-alt: #f1f5f9;
+  --cc-ink: #0f172a;
+  --cc-muted: #475569;
+  --cc-border: #dbe3ee;
+
+  --cc-primary: #4338ca;
+  --cc-primary-hover: #3730a3;
+  --cc-primary-soft: rgba(67, 56, 202, 0.09);
+
+  --cc-cyan: #0891b2;
+  --cc-cyan-soft: rgba(8, 145, 178, 0.11);
+
+  --cc-emerald: #059669;
+  --cc-emerald-soft: rgba(5, 150, 105, 0.11);
+
+  --cc-shadow-sm: 0 3px 12px rgba(15, 23, 42, 0.05);
+  --cc-shadow-md: 0 14px 32px rgba(15, 23, 42, 0.09);
+  --cc-shadow-lg: 0 22px 46px rgba(15, 23, 42, 0.13);
+
+  --cc-radius-sm: 10px;
+  --cc-radius-md: 16px;
+  --cc-radius-lg: 22px;
+
+  --cc-font: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  --cc-mono: 'Cascadia Code', Consolas, 'Courier New', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--cc-font);
+  background-color: var(--cc-bg);
+  color: var(--cc-ink);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cc-cyan);
+  outline-offset: 3px;
+}
+
+.cc-container {
+  width: 100%;
+  max-width: 1180px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.cc-section {
+  padding-block: 3.5rem;
+}
+
+.cc-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.8rem;
+  border-radius: 999px;
+  background-color: var(--cc-primary-soft);
+  color: var(--cc-primary);
+  font-family: var(--cc-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+}
+
+.cc-title {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin-bottom: 0.8rem;
+}
+
+.cc-subtitle {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 0.65rem;
+}
+
+.cc-lead {
+  font-size: clamp(1rem, 1.3vw, 1.14rem);
+  color: var(--cc-muted);
+  max-width: 64ch;
+}
+
+.cc-muted {
+  color: var(--cc-muted);
+}
+
+.cc-code-pill {
+  display: inline-block;
+  padding: 0.16rem 0.5rem;
+  border-radius: 6px;
+  background-color: var(--cc-surface-alt);
+  border: 1px solid var(--cc-border);
+  font-family: var(--cc-mono);
+  font-size: 0.82rem;
+  color: var(--cc-primary);
+}
+
+/* Header & Navigation */
+.cc-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(248, 250, 252, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--cc-border);
+}
+
+.cc-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 4.3rem;
+}
+
+.cc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 800;
+  font-size: 0.94rem;
+  min-width: 0;
+}
+
+.cc-brand__badge {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--cc-primary), var(--cc-cyan));
+  color: #ffffff;
+  font-family: var(--cc-mono);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.cc-nav-links {
+  display: none;
+}
+
+.cc-nav-link {
+  position: relative;
+  padding: 0.48rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--cc-muted);
+  transition: color 0.22s ease, background-color 0.22s ease;
+}
+
+.cc-nav-link:hover,
+.cc-nav-link[aria-current='page'] {
+  color: var(--cc-primary);
+  background-color: var(--cc-primary-soft);
+}
+
+.cc-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cc-hub-btn {
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--cc-border);
+  background-color: var(--cc-surface);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cc-muted);
+  transition: border-color 0.22s ease, color 0.22s ease;
+}
+
+.cc-hub-btn:hover {
+  border-color: var(--cc-primary);
+  color: var(--cc-primary);
+}
+
+.cc-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.6rem;
+  min-height: 2.6rem;
+  border-radius: 9px;
+  border: 1px solid var(--cc-border);
+  background-color: var(--cc-surface);
+  cursor: pointer;
+}
+
+.cc-mobile-nav {
+  display: none;
+  border-top: 1px solid var(--cc-border);
+  background-color: var(--cc-surface);
+  padding: 0.9rem 1.25rem 1.25rem;
+}
+
+.cc-mobile-nav.is-open {
+  display: block;
+}
+
+.cc-mobile-nav__list {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.cc-mobile-nav__list .cc-nav-link {
+  display: block;
+  padding: 0.7rem 0.9rem;
+}
+
+/* Shared Cards & Buttons */
+.cc-card {
+  background-color: var(--cc-surface);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--cc-shadow-sm);
+}
+
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.24s ease, background-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.cc-btn--primary {
+  background-color: var(--cc-primary);
+  color: #ffffff;
+}
+
+.cc-btn--primary:hover {
+  background-color: var(--cc-primary-hover);
+  transform: translateY(-2px);
+}
+
+.cc-btn--outline {
+  background-color: var(--cc-surface);
+  border-color: var(--cc-border);
+  color: var(--cc-ink);
+}
+
+.cc-btn--outline:hover {
+  border-color: var(--cc-primary);
+  color: var(--cc-primary);
+}
+
+.cc-overview-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+
+/* ==========================================================================
+   EXERCISE A: FLEXBOX CHALLENGE (flexbox.html)
+   Three cards in one row on desktop, stacked vertically on mobile
+   ========================================================================== */
+.flex-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.2rem;
+  background-color: var(--cc-surface);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-md);
+}
+
+.flex-chip {
+  min-height: 2.35rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--cc-border);
+  background-color: var(--cc-surface-alt);
+  font-family: var(--cc-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.flex-chip[aria-pressed='true'] {
+  background-color: var(--cc-primary);
+  border-color: var(--cc-primary);
+  color: #ffffff;
+}
+
+.flex-showcase {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 1.5rem;
+}
+
+.flex-card {
+  flex: 1 1 0%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  background-color: var(--cc-surface);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--cc-shadow-sm);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.flex-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--cc-shadow-lg);
+  border-color: var(--cc-primary);
+}
+
+.flex-card__top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.flex-card__badge {
+  align-self: flex-start;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  background-color: var(--cc-cyan-soft);
+  color: var(--cc-cyan);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.flex-card__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--cc-primary-soft), var(--cc-cyan-soft));
+  color: var(--cc-primary);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.flex-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cc-border);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cc-primary);
+}
+
+/* ==========================================================================
+   EXERCISE B: CSS GRID CHALLENGE (grid.html)
+   Minimum 6 grid items, CSS Grid with repeat(), responsive sizing
+   ========================================================================== */
+.grid-dashboard {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.grid-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: var(--cc-surface);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--cc-shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.grid-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--cc-shadow-md);
+  border-color: var(--cc-cyan);
+}
+
+.grid-tile--featured {
+  background: linear-gradient(145deg, #1e1b4b, #312e81);
+  color: #f8fafc;
+  border-color: transparent;
+}
+
+.grid-tile--featured .cc-muted {
+  color: #cbd5e1;
+}
+
+.grid-tile__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.grid-tile__metric {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.grid-tile__pill {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background-color: var(--cc-emerald-soft);
+  color: var(--cc-emerald);
+}
+
+.grid-tile--featured .grid-tile__pill {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #a5f3fc;
+}
+
+.grid-mini-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+  height: 3.4rem;
+  padding-top: 0.5rem;
+}
+
+.grid-mini-bars span {
+  flex: 1;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, #38bdf8, #818cf8);
+}
+
+.grid-progress {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--cc-surface-alt);
+  overflow: hidden;
+}
+
+.grid-progress__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cc-primary), var(--cc-cyan));
+}
+
+/* ==========================================================================
+   EXERCISE C: ANIMATION CHALLENGE (animations.html)
+   1. Animated button hover
+   2. Loading spinner
+   3. Fade-in animation
+   4. Card lift effect
+   5. Animated navigation underline
+   ========================================================================== */
+.anim-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+
+.anim-panel {
+  background-color: var(--cc-surface);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-md);
+  padding: 1.65rem;
+  box-shadow: var(--cc-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.anim-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  min-height: 9.5rem;
+  padding: 1.25rem;
+  border-radius: var(--cc-radius-sm);
+  background-color: var(--cc-surface-alt);
+  border: 1px dashed var(--cc-border);
+}
+
+/* 1. Animated Button Hover */
+.anim-hover-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.65rem;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, var(--cc-primary), var(--cc-cyan));
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(67, 56, 202, 0.24);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.anim-hover-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 0.55s ease;
+}
+
+.anim-hover-btn__arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.anim-hover-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 32px rgba(67, 56, 202, 0.34);
+}
+
+.anim-hover-btn:hover::before {
+  transform: translateX(100%);
+}
+
+.anim-hover-btn:hover .anim-hover-btn__arrow {
+  transform: translateX(5px);
+}
+
+/* 2. Loading Spinner */
+@keyframes cc-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cc-pulse-ring {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.spinner-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.cc-spinner {
+  width: 3.1rem;
+  height: 3.1rem;
+  border-radius: 50%;
+  border: 4px solid rgba(67, 56, 202, 0.16);
+  border-top-color: var(--cc-primary);
+  border-right-color: var(--cc-cyan);
+  animation: cc-spin 0.9s linear infinite;
+}
+
+.cc-spinner.is-paused {
+  animation-play-state: paused;
+}
+
+.cc-spinner-pulse {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background-color: var(--cc-emerald);
+  animation: cc-pulse-ring 1.6s ease-in-out infinite;
+}
+
+/* 3. Fade-In Animation */
+@keyframes cc-fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-demo-box {
+  width: 100%;
+  max-width: 24rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--cc-radius-sm);
+  background-color: var(--cc-surface);
+  border: 1px solid var(--cc-border);
+  box-shadow: var(--cc-shadow-sm);
+  animation: cc-fade-in-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 4. Card Lift Effect */
+.lift-demo-card {
+  width: 100%;
+  max-width: 22rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: var(--cc-radius-md);
+  background-color: var(--cc-surface);
+  border: 1px solid var(--cc-border);
+  box-shadow: var(--cc-shadow-sm);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+}
+
+.lift-demo-card:hover {
+  transform: translateY(-9px);
+  box-shadow: 0 22px 38px rgba(67, 56, 202, 0.18);
+  border-color: var(--cc-primary);
+}
+
+/* 5. Animated Navigation Underline */
+.underline-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--cc-surface);
+  border: 1px solid var(--cc-border);
+  border-radius: var(--cc-radius-sm);
+}
+
+.underline-nav__link {
+  position: relative;
+  padding-block: 0.35rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--cc-muted);
+  transition: color 0.25s ease;
+}
+
+.underline-nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--cc-primary), var(--cc-cyan));
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.underline-nav__link:hover,
+.underline-nav__link:focus-visible,
+.underline-nav__link.is-active {
+  color: var(--cc-primary);
+}
+
+.underline-nav__link:hover::after,
+.underline-nav__link:focus-visible::after,
+.underline-nav__link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Footer */
+.cc-footer {
+  border-top: 1px solid var(--cc-border);
+  background-color: var(--cc-surface);
+  padding-block: 2rem;
+  margin-top: 2rem;
+}
+
+.cc-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--cc-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-spinner,
+  .cc-spinner-pulse,
+  .fade-demo-box {
+    animation: none;
+  }
+}
+
+/* Responsive Breakpoints */
+@media (min-width: 640px) {
+  .cc-container {
+    padding-inline: 1.75rem;
+  }
+
+  .grid-dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .anim-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .anim-panel--wide {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 860px) {
+  .cc-menu-btn,
+  .cc-mobile-nav,
+  .cc-mobile-nav.is-open {
+    display: none;
+  }
+
+  .cc-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .cc-overview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Flexbox Desktop Row Requirement */
+  .flex-showcase {
+    flex-direction: row;
+  }
+
+  /* Grid Desktop Multi-Column Repeat() Requirement */
+  .grid-dashboard {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid-tile--featured {
+    grid-column: span 2;
+  }
+}

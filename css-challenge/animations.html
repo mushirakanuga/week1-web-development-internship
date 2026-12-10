@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Exercise C: CSS Animation Challenge — Button hover, loading spinner, fade-in, card lift, and navigation underline.">
+  <title>Animation Challenge — CSS Challenge Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="cc-header">
+    <div class="cc-container cc-nav-bar">
+      <a class="cc-brand" href="index.html">
+        <span class="cc-brand__badge" aria-hidden="true">CSS</span>
+        <span>CSS Challenge Lab</span>
+      </a>
+
+      <nav class="cc-nav-links" aria-label="CSS Challenge Navigation">
+        <a class="cc-nav-link" href="index.html">Overview</a>
+        <a class="cc-nav-link" href="flexbox.html">Flexbox</a>
+        <a class="cc-nav-link" href="grid.html">CSS Grid</a>
+        <a class="cc-nav-link" href="animations.html" aria-current="page">Animations</a>
+      </nav>
+
+      <div class="cc-nav-actions">
+        <a class="cc-hub-btn" href="../index.html">Hub</a>
+        <button class="cc-menu-btn" type="button" data-cc-menu-btn aria-expanded="false" aria-controls="cc-mobile-menu" aria-label="Open navigation menu">☰</button>
+      </div>
+    </div>
+
+    <nav id="cc-mobile-menu" class="cc-mobile-nav" data-cc-mobile-nav aria-label="Mobile Navigation">
+      <ul class="cc-mobile-nav__list">
+        <li><a class="cc-nav-link" href="index.html">Overview</a></li>
+        <li><a class="cc-nav-link" href="flexbox.html">Flexbox Challenge</a></li>
+        <li><a class="cc-nav-link" href="grid.html">CSS Grid Challenge</a></li>
+        <li><a class="cc-nav-link" href="animations.html" aria-current="page">Animation Challenge</a></li>
+        <li><a class="cc-nav-link" href="../index.html">← Back to Week 1 Hub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cc-section">
+      <div class="cc-container">
+        <span class="cc-kicker">Exercise C · Transitions &amp; Keyframes</span>
+        <h1 class="cc-title">Subtle CSS Animation Showcase</h1>
+        <p class="cc-lead">
+          Five purposeful micro-interactions using CSS <span class="cc-code-pill">transition</span>, <span class="cc-code-pill">transform</span>, and <span class="cc-code-pill">@keyframes</span> — engineered for smooth 60fps performance.
+        </p>
+
+        <div class="anim-grid" style="margin-top: 2rem;">
+          <article class="anim-panel">
+            <div>
+              <span class="cc-code-pill">01 · Button Hover</span>
+              <h2 style="font-size: 1.2rem; margin: 0.5rem 0 0.25rem;">Animated Button Hover</h2>
+              <p class="cc-muted" style="margin-bottom: 0; font-size: 0.92rem;">Light sheen sweep via pseudo-element transform paired with subtle scale, elevation, and arrow slide.</p>
+            </div>
+            <div class="anim-stage">
+              <button class="anim-hover-btn" type="button">
+                <span>Launch Experience</span>
+                <span class="anim-hover-btn__arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="anim-panel">
+            <div>
+              <span class="cc-code-pill">02 · Keyframes Spinner</span>
+              <h2 style="font-size: 1.2rem; margin: 0.5rem 0 0.25rem;">Loading Spinner</h2>
+              <p class="cc-muted" style="margin-bottom: 0; font-size: 0.92rem;">Dual-accent continuous <span class="cc-code-pill">@keyframes</span> rotation with pause/resume control.</p>
+            </div>
+            <div class="anim-stage">
+              <div class="spinner-wrap">
+                <div class="cc-spinner" data-spinner role="status" aria-label="Loading indicator"></div>
+                <span style="font-size: 0.84rem; font-weight: 600; color: var(--cc-muted); display: inline-flex; align-items: center; gap: 0.4rem;">
+                  <span class="cc-spinner-pulse" aria-hidden="true"></span>
+                  Syncing assets...
+                </span>
+              </div>
+              <button class="cc-btn cc-btn--outline" type="button" data-toggle-spinner>Pause Spinner</button>
+            </div>
+          </article>
+
+          <article class="anim-panel">
+            <div>
+              <span class="cc-code-pill">03 · Keyframes Entrance</span>
+              <h2 style="font-size: 1.2rem; margin: 0.5rem 0 0.25rem;">Fade-In Animation</h2>
+              <p class="cc-muted" style="margin-bottom: 0; font-size: 0.92rem;">Smooth opacity and vertical translate entrance using <span class="cc-code-pill">@keyframes</span>.</p>
+            </div>
+            <div class="anim-stage" style="flex-direction: column;">
+              <div class="fade-demo-box" data-fade-demo>
+                <strong style="display: block; margin-bottom: 0.2rem;">Fade-In Card Entrance</strong>
+                <span class="cc-muted" style="font-size: 0.88rem;">Animated with cubic-bezier(0.22, 1, 0.36, 1)</span>
+              </div>
+              <button class="cc-btn cc-btn--outline" type="button" data-replay-fade>Replay Fade-In</button>
+            </div>
+          </article>
+
+          <article class="anim-panel">
+            <div>
+              <span class="cc-code-pill">04 · Transform &amp; Elevation</span>
+              <h2 style="font-size: 1.2rem; margin: 0.5rem 0 0.25rem;">Card Lift Effect</h2>
+              <p class="cc-muted" style="margin-bottom: 0; font-size: 0.92rem;">Hover the card below to preview smooth <span class="cc-code-pill">translateY(-9px)</span> lift and soft shadow expansion.</p>
+            </div>
+            <div class="anim-stage">
+              <div class="lift-demo-card" tabindex="0">
+                <span class="cc-code-pill" style="margin-bottom: 0.45rem;">Hover or Focus Me</span>
+                <h3 style="font-size: 1.08rem; margin-bottom: 0.25rem;">Interactive Lift Surface</h3>
+                <p class="cc-muted" style="margin-bottom: 0; font-size: 0.88rem;">Subtle elevation cues tactile hierarchy without layout shift.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="anim-panel anim-panel--wide">
+            <div>
+              <span class="cc-code-pill">05 · Pseudo-Element ScaleX</span>
+              <h2 style="font-size: 1.2rem; margin: 0.5rem 0 0.25rem;">Animated Navigation Underline</h2>
+              <p class="cc-muted" style="margin-bottom: 0; font-size: 0.92rem;">Hover or click links below to animate the center-origin gradient underline via <span class="cc-code-pill">transform: scaleX()</span>.</p>
+            </div>
+            <div class="anim-stage" style="min-height: 6.5rem;">
+              <nav class="underline-nav" aria-label="Animated underline demo navigation">
+                <a class="underline-nav__link is-active" href="#overview" data-underline-link>Overview</a>
+                <a class="underline-nav__link" href="#components" data-underline-link>Components</a>
+                <a class="underline-nav__link" href="#tokens" data-underline-link>Design Tokens</a>
+                <a class="underline-nav__link" href="#motion" data-underline-link>Motion Specs</a>
+                <a class="underline-nav__link" href="#docs" data-underline-link>Documentation</a>
+              </nav>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cc-footer">
+    <div class="cc-container cc-footer__row">
+      <span>CSS Challenge — Exercise C: Animations</span>
+      <div style="display: flex; gap: 1rem;">
+        <a href="flexbox.html" style="font-weight: 700; color: var(--cc-primary);">← Flexbox Challenge</a>
+        <a href="../index.html">Hub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

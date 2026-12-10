@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Exercise A: Flexbox Challenge — Three responsive feature cards arranged via CSS Flexbox.">
+  <title>Flexbox Challenge — CSS Challenge Lab</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="cc-header">
+    <div class="cc-container cc-nav-bar">
+      <a class="cc-brand" href="index.html">
+        <span class="cc-brand__badge" aria-hidden="true">CSS</span>
+        <span>CSS Challenge Lab</span>
+      </a>
+
+      <nav class="cc-nav-links" aria-label="CSS Challenge Navigation">
+        <a class="cc-nav-link" href="index.html">Overview</a>
+        <a class="cc-nav-link" href="flexbox.html" aria-current="page">Flexbox</a>
+        <a class="cc-nav-link" href="grid.html">CSS Grid</a>
+        <a class="cc-nav-link" href="animations.html">Animations</a>
+      </nav>
+
+      <div class="cc-nav-actions">
+        <a class="cc-hub-btn" href="../index.html">Hub</a>
+        <button class="cc-menu-btn" type="button" data-cc-menu-btn aria-expanded="false" aria-controls="cc-mobile-menu" aria-label="Open navigation menu">☰</button>
+      </div>
+    </div>
+
+    <nav id="cc-mobile-menu" class="cc-mobile-nav" data-cc-mobile-nav aria-label="Mobile Navigation">
+      <ul class="cc-mobile-nav__list">
+        <li><a class="cc-nav-link" href="index.html">Overview</a></li>
+        <li><a class="cc-nav-link" href="flexbox.html" aria-current="page">Flexbox Challenge</a></li>
+        <li><a class="cc-nav-link" href="grid.html">CSS Grid Challenge</a></li>
+        <li><a class="cc-nav-link" href="animations.html">Animation Challenge</a></li>
+        <li><a class="cc-nav-link" href="../index.html">← Back to Week 1 Hub</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="cc-section">
+      <div class="cc-container">
+        <span class="cc-kicker">Exercise A · Flexbox Layout</span>
+        <h1 class="cc-title">Three-Card Flexbox Showcase</h1>
+        <p class="cc-lead">
+          Uses <span class="cc-code-pill">display: flex</span>, <span class="cc-code-pill">justify-content: space-between</span>, <span class="cc-code-pill">align-items</span>, <span class="cc-code-pill">gap: 1.5rem</span>, and <span class="cc-code-pill">flex: 1 1 0%</span> so three cards sit in one row on desktop and stack vertically on mobile.
+        </p>
+
+        <div class="flex-controls" role="group" aria-label="Inspect align-items behavior" style="margin-top: 1.75rem;">
+          <span style="font-size: 0.86rem; font-weight: 700; margin-right: 0.35rem;">Interactive <code>align-items</code>:</span>
+          <button class="flex-chip" type="button" data-flex-align="stretch" aria-pressed="true">stretch</button>
+          <button class="flex-chip" type="button" data-flex-align="flex-start" aria-pressed="false">flex-start</button>
+          <button class="flex-chip" type="button" data-flex-align="center" aria-pressed="false">center</button>
+        </div>
+
+        <div class="flex-showcase" data-flex-showcase>
+          <article class="flex-card">
+            <div class="flex-card__top">
+              <span class="flex-card__badge">01 · Architecture</span>
+              <div class="flex-card__icon" aria-hidden="true">⇄</div>
+              <h2 style="font-size: 1.25rem; margin-bottom: 0;">Equal-Width Distribution</h2>
+              <p class="cc-muted" style="margin-bottom: 0;">
+                Each card applies <span class="cc-code-pill">flex: 1 1 0%</span> with <span class="cc-code-pill">min-width: 0</span> so columns stay balanced across 1366px and 1440px viewports without text overflow.
+              </p>
+            </div>
+            <div class="flex-card__footer">
+              <span>flex-direction: row (≥860px)</span>
+              <span>Hover Lift →</span>
+            </div>
+          </article>
+
+          <article class="flex-card">
+            <div class="flex-card__top">
+              <span class="flex-card__badge">02 · Alignment</span>
+              <div class="flex-card__icon" aria-hidden="true">⇕</div>
+              <h2 style="font-size: 1.25rem; margin-bottom: 0;">Nested Flex Card Columns</h2>
+              <p class="cc-muted" style="margin-bottom: 0;">
+                Inside each card, a nested vertical flex container uses <span class="cc-code-pill">justify-content: space-between</span> to anchor every card footer cleanly along the bottom edge, regardless of paragraph length or screen width.
+              </p>
+            </div>
+            <div class="flex-card__footer">
+              <span>align-items: stretch</span>
+              <span>Balanced Height →</span>
+            </div>
+          </article>
+
+          <article class="flex-card">
+            <div class="flex-card__top">
+              <span class="flex-card__badge">03 · Mobile Stack</span>
+              <div class="flex-card__icon" aria-hidden="true">☰</div>
+              <h2 style="font-size: 1.25rem; margin-bottom: 0;">Zero-Overflow Stacking</h2>
+              <p class="cc-muted" style="margin-bottom: 0;">
+                Below 860px, <span class="cc-code-pill">flex-direction: column</span> stacks all three cards cleanly with consistent <span class="cc-code-pill">gap</span> spacing on 768px, 390px, 375px, and 320px viewports.
+              </p>
+            </div>
+            <div class="flex-card__footer">
+              <span>flex-direction: column (&lt;860px)</span>
+              <span>Mobile Ready →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cc-footer">
+    <div class="cc-container cc-footer__row">
+      <span>CSS Challenge — Exercise A: Flexbox</span>
+      <div style="display: flex; gap: 1rem;">
+        <a href="grid.html" style="font-weight: 700; color: var(--cc-primary);">Next: CSS Grid Challenge →</a>
+        <a href="../index.html">Hub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
