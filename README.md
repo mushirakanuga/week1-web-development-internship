@@ -35,9 +35,10 @@ A five-page developer portfolio for **Mushirabanu Abdulsad Kanuga** (*Aspiring F
 - **Profile & Academics:** M.S. in Computer Science (CA) — Semester 1 (2026) and BCA Graduate (2023–2026, **8.20/10 CGPA**) at Dolat-Usha Institute of Applied Sciences & Dhiru-Sarla Institute, Valsad
 - **Training & Achievements:** 136-hour IT Skills Development training at RUDRASOFT ITEK (`PASS`, `VERY GOOD`) plus 6 academic, competition, hackathon, and DevOps workshop achievements
 - **Projects Showcased:**
-  1. **MediGuide AI – AI-Powered Medical Report Explainer & Health Assistant** (`React.js`, `Node.js`, `Express.js`, `MongoDB`, `Google Gemini API`)
-  2. **Employee Leave Management System** (`Python`, `MongoDB Atlas`)
-  3. **Electricity Bill Payment System** (`MERN Stack`, `PHP`, `MySQL`)
+  1. **MediGuide AI – AI-Powered Medical Report Explainer & Health Assistant** (`React.js`, `Node.js`, `Express.js`, `MongoDB`, `Google Gemini API`) — [Repository](https://github.com/mushirakanuga/MediGuide-AI)
+  2. **Employee Leave Management System** (`Python`, `MongoDB Atlas`) — [Repository](https://github.com/abrarbalia/Elms)
+  3. **Cruise Booking – Cruise Management & Booking Website** — [Repository](https://github.com/mushirakanuga/Cruise-booking)
+  4. **Electricity Bill Payment System** (`MERN Stack`, `PHP`, `MySQL`)
 - **Features:** Persistent Dark/Light theme toggle, project category filtering, ATS resume view with Print/Save PDF and dedicated CV PDF drop path (`portfolio-website/assets/cv/Mushira-Kanuga-CV.pdf`), mobile drawer navigation, scroll-reveal animations, and HTML5-validated contact form.
 
 ### 2. Responsive Business Landing Page (`business-landing-page/`)
@@ -169,11 +170,11 @@ week1-web-development-internship/
 
 ## Repository & Deployment Links
 
-- **GitHub Repository URL:** `[https://github.com/<your-username>/week1-web-development-internship]` *(Push local `main` branch and replace placeholder)*
-- **Live Hub URL (GitHub Pages):** `[https://<your-username>.github.io/week1-web-development-internship/]`
-- **Live Portfolio URL:** `[https://<your-username>.github.io/week1-web-development-internship/portfolio-website/]`
-- **Live Landing Page URL:** `[https://<your-username>.github.io/week1-web-development-internship/business-landing-page/]`
-- **Live CSS Challenge URL:** `[https://<your-username>.github.io/week1-web-development-internship/css-challenge/]`
+- **GitHub Repository URL:** `https://github.com/mushirakanuga/week1-web-development-internship` *(Push local `main` branch)*
+- **Live Hub URL (GitHub Pages):** `https://mushirakanuga.github.io/week1-web-development-internship/`
+- **Live Portfolio URL:** `https://mushirakanuga.github.io/week1-web-development-internship/portfolio-website/`
+- **Live Landing Page URL:** `https://mushirakanuga.github.io/week1-web-development-internship/business-landing-page/`
+- **Live CSS Challenge URL:** `https://mushirakanuga.github.io/week1-web-development-internship/css-challenge/`
 
 ---
 
@@ -183,4 +184,4 @@ week1-web-development-internship/
 Aspiring Frontend Developer | Full-Stack Developer  
 Location: Valsad, India  
 Email: [kanugamushirak@gmail.com](mailto:kanugamushirak@gmail.com) · Phone: +91 90167 04554  
-GitHub: `[https://github.com/<your-username>]` · LinkedIn: `[https://linkedin.com/in/<your-profile>]`
+GitHub: [https://github.com/mushirakanuga](https://github.com/mushirakanuga) · LinkedIn: [https://www.linkedin.com/in/mushira-kanuga/](https://www.linkedin.com/in/mushira-kanuga/)
